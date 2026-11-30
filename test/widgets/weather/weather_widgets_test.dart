@@ -108,17 +108,27 @@ void main() {
     expect(find.byType(Column), findsWidgets);
   });
 
-  testWidgets('SunsetSunrise renders card', (tester) async {
+  testWidgets('SunsetSunrise shows day length below both sun times', (
+    tester,
+  ) async {
     await pumpWeatherWidget(
       tester,
-      SunsetSunrise(
-        timeSunrise: card.sunrise!.first,
-        timeSunset: card.sunset!.first,
+      const SunsetSunrise(
+        timeSunrise: '2026-11-29T06:48',
+        timeSunset: '2026-11-29T16:21',
       ),
       bootstrap: ctx.bootstrap,
     );
 
-    expect(find.byType(Card), findsOneWidget);
+    final footer = find.descendant(
+      of: find.byType(Card),
+      matching: find.text('Day length · 9h 33m'),
+    );
+    expect(footer, findsOneWidget);
+    final footerTop = tester.getTopLeft(footer).dy;
+    for (final time in ['06:48', '16:21']) {
+      expect(tester.getBottomLeft(find.text(time)).dy, lessThan(footerTop));
+    }
   });
 
   testWidgets('DescWeather toggles description on tap', (tester) async {

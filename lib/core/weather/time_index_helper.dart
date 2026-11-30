@@ -231,6 +231,30 @@ class TimeIndexHelper {
     return current >= rise && current < set;
   }
 
+  /// Length of daylight from the forecast's location-local sun times.
+  static Duration? daylightDuration(String sunrise, String sunset) {
+    DateTime? parseSunTime(String value) {
+      final timestamp = value.contains('T')
+          ? value
+          : '2000-01-01T${value.padLeft(5, '0')}';
+      // Treat local timestamps as UTC for arithmetic independent of device DST.
+      return DateTime.tryParse(
+        timestamp.endsWith('Z') ? timestamp : '${timestamp}Z',
+      );
+    }
+
+    final rise = parseSunTime(sunrise);
+    final set = parseSunTime(sunset);
+    if (rise == null || set == null || set.isBefore(rise)) return null;
+
+    const msPerMinute = Duration.millisecondsPerMinute;
+    final minutes =
+        (set.millisecondsSinceEpoch / msPerMinute).floor() -
+        (rise.millisecondsSinceEpoch / msPerMinute).floor();
+    if (minutes > Duration.minutesPerDay) return null;
+    return Duration(minutes: minutes);
+  }
+
   /// Parses a time string in 12h, 24h, or ISO form into [TimeOfDay].
   static TimeOfDay parseTime(String? timeStr) {
     if (timeStr == null || timeStr.isEmpty) {

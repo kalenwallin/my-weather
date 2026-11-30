@@ -76,6 +76,16 @@ export function formatTime(
     },
   ).format(time * 1000);
 }
+export function formatDaylightDuration(
+  sunrise: number | null | undefined,
+  sunset: number | null | undefined,
+) {
+  if (sunrise == null || sunset == null || sunset < sunrise) return null;
+  // Use the same minute precision as the displayed sunrise and sunset.
+  const minutes = Math.floor(sunset / 60) - Math.floor(sunrise / 60);
+  if (!Number.isFinite(minutes) || minutes > 24 * 60) return null;
+  return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
+}
 export function formatDate(
   time: number,
   timezone: string,

@@ -2,10 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:weather/core/di/provider_refs.dart';
 import 'package:weather/core/weather/status_data.dart';
+import 'package:weather/core/weather/time_index_helper.dart';
 import 'package:weather/core/weather/weather_icon_theme.dart';
 import 'package:weather/i18n/tr.dart';
 
-/// Card showing sunrise and sunset times for the selected day.
+/// Card showing sunrise, sunset, and daylight duration for the selected day.
 class SunsetSunrise extends ConsumerWidget {
   const SunsetSunrise({
     super.key,
@@ -16,38 +17,61 @@ class SunsetSunrise extends ConsumerWidget {
   final String timeSunrise;
   final String timeSunset;
 
-  /// Builds the sunrise and sunset times card for the selected day.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
     final statusData = StatusData(settings: settings);
     final themeId = settings.weatherIconTheme;
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final textTheme = theme.textTheme;
     final titleSmall = textTheme.titleSmall;
     final titleLarge = textTheme.titleLarge;
+    final dayLength = TimeIndexHelper.daylightDuration(timeSunrise, timeSunset);
+    final localizations = MaterialLocalizations.of(context);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 15),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
-        child: Row(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            _buildSunTimeColumn(
-              context,
-              'sunrise'.tr,
-              statusData.getTimeFormat(timeSunrise),
-              WeatherIconTheme.asset('sunrise.png', themeId: themeId),
-              titleSmall,
-              titleLarge,
+            Row(
+              children: [
+                _buildSunTimeColumn(
+                  context,
+                  'sunrise'.tr,
+                  statusData.getTimeFormat(timeSunrise),
+                  WeatherIconTheme.asset('sunrise.png', themeId: themeId),
+                  titleSmall,
+                  titleLarge,
+                ),
+                _buildSunTimeColumn(
+                  context,
+                  'sunset'.tr,
+                  statusData.getTimeFormat(timeSunset),
+                  WeatherIconTheme.asset('sunset.png', themeId: themeId),
+                  titleSmall,
+                  titleLarge,
+                ),
+              ],
             ),
-            _buildSunTimeColumn(
-              context,
-              'sunset'.tr,
-              statusData.getTimeFormat(timeSunset),
-              WeatherIconTheme.asset('sunset.png', themeId: themeId),
-              titleSmall,
-              titleLarge,
-            ),
+            if (dayLength != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Text(
+                  t.day_length(
+                    hours: localizations.formatDecimal(dayLength.inHours),
+                    minutes: localizations.formatDecimal(
+                      dayLength.inMinutes % Duration.minutesPerHour,
+                    ),
+                  ),
+                  style: textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
           ],
         ),
       ),

@@ -20,6 +20,7 @@ import {
   currentHour,
   dayAt,
   formatDate,
+  formatDaylightDuration,
   formatTime,
   isDay,
   metricsAt,
@@ -56,6 +57,9 @@ export function WeatherDashboard({
     strip.current?.scrollTo({ left: 0, behavior: "instant" });
   }, [liveHour]);
   const days = f.daily.time;
+  const sunrise = f.daily.sunrise?.[day];
+  const sunset = f.daily.sunset?.[day];
+  const dayLength = formatDaylightDuration(sunrise, sunset);
   const rangeMin = Math.min(
     ...(f.daily.temperature_2m_min ?? []).filter((v): v is number => v != null),
   );
@@ -314,17 +318,18 @@ export function WeatherDashboard({
           className="sun-card"
           title="A little daylight"
           icon={<Sunrise size={17} />}
+          action={
+            dayLength ? (
+              <span className="daylight-duration">{dayLength}</span>
+            ) : null
+          }
         >
           <div className="sun-times">
             <div>
               <WeatherImage name="sunrise" />
               <span>Sunrise</span>
               <strong>
-                {formatTime(
-                  f.daily.sunrise?.[day] ?? days[day]!,
-                  f.timezone,
-                  settings,
-                )}
+                {formatTime(sunrise ?? days[day]!, f.timezone, settings)}
               </strong>
             </div>
             <span className="sun-divider" />
@@ -332,11 +337,7 @@ export function WeatherDashboard({
               <WeatherImage name="sunset" />
               <span>Sunset</span>
               <strong>
-                {formatTime(
-                  f.daily.sunset?.[day] ?? days[day]!,
-                  f.timezone,
-                  settings,
-                )}
+                {formatTime(sunset ?? days[day]!, f.timezone, settings)}
               </strong>
             </div>
           </div>

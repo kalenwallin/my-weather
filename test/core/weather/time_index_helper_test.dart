@@ -75,6 +75,39 @@ void main() {
     });
   });
 
+  group('TimeIndexHelper.daylightDuration', () {
+    test('supports cached clock times and dated times across midnight', () {
+      expect(
+        TimeIndexHelper.daylightDuration('06:48', '16:21'),
+        const Duration(hours: 9, minutes: 33),
+      );
+      expect(
+        TimeIndexHelper.daylightDuration(
+          '2026-06-05T01:30',
+          '2026-06-06T00:10',
+        ),
+        const Duration(hours: 22, minutes: 40),
+      );
+    });
+
+    test('skips unavailable or reversed sun times', () {
+      expect(TimeIndexHelper.daylightDuration('', '16:21'), isNull);
+      expect(TimeIndexHelper.daylightDuration('16:21', '06:48'), isNull);
+    });
+
+    test('handles complete days of darkness and daylight', () {
+      const midnight = '2026-11-30T00:00';
+      expect(
+        TimeIndexHelper.daylightDuration(midnight, midnight),
+        Duration.zero,
+      );
+      expect(
+        TimeIndexHelper.daylightDuration(midnight, '2026-12-01T00:00'),
+        const Duration(days: 1),
+      );
+    });
+  });
+
   group('TimeIndexHelper.wallClockNow', () {
     test('applies utc offset and clock skew as naive wall clock', () {
       final utc = DateTime.now().toUtc();

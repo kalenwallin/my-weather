@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   currentHour,
   dayAt,
+  formatDaylightDuration,
   formatTime,
   metricsAt,
   precipitation,
@@ -47,6 +48,18 @@ describe("weather parity", () => {
         timeformat: "12",
       }),
     ).toBe("12:00 PM");
+  });
+  it("shows daylight duration to the same precision as the displayed sun times", () => {
+    const sunrise = Date.parse("2026-11-29T13:48:45Z") / 1000;
+    const sunset = Date.parse("2026-11-29T23:21:03Z") / 1000;
+    expect(formatDaylightDuration(sunrise, sunset)).toBe("9h 33m");
+    expect(formatDaylightDuration(sunrise, null)).toBeNull();
+    expect(formatDaylightDuration(sunset, sunrise)).toBeNull();
+  });
+  it("handles complete days of darkness and daylight", () => {
+    const midnight = Date.parse("2026-11-30T00:00:00Z") / 1000;
+    expect(formatDaylightDuration(midnight, midnight)).toBe("0h 0m");
+    expect(formatDaylightDuration(midnight, midnight + 86_400)).toBe("24h 0m");
   });
   it("keeps the six preview variables in the same order as the phone", () => {
     const metrics = metricsAt(forecast, 0, defaultSettings);
