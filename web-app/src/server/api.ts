@@ -44,7 +44,7 @@ export async function handleApi(
 ): Promise<Response> {
   const url = new URL(request.url);
   if (url.pathname === "/api/health")
-    return json({ ok: true, app: "Weather", configurationStorage: "browser" });
+    return json({ ok: true, app: "MyWeather", configurationStorage: "browser" });
   if (url.pathname === "/api/sync" && request.method === "POST") {
     // Cross-origin websites cannot create transfers using a visitor's browser.
     const origin = request.headers.get("Origin");

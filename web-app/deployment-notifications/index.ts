@@ -21,15 +21,15 @@ export function buildNotification(event: BuildEvent, env: Env) {
 
   const buildUrl = `https://dash.cloudflare.com/${env.ACCOUNT_ID}/workers/services/view/${encodeURIComponent(env.WORKER_NAME)}/production/builds/${encodeURIComponent(event.payload.buildUuid)}`;
   return {
-    username: "Weather Deployments",
+    username: "MyWeather Deployments",
     avatar_url: "https://weather.kalenwallin.com/icon.png",
     allowed_mentions: { parse: [] },
     embeds: [{
       title: started
-        ? "🔨 Weather build started"
+        ? "🔨 MyWeather build started"
         : succeeded
-          ? "✅ Weather deployment succeeded"
-          : "❌ Weather build or deployment failed",
+          ? "✅ MyWeather deployment succeeded"
+          : "❌ MyWeather build or deployment failed",
       color: started ? 3900150 : succeeded ? 2278750 : 15680580,
       url: buildUrl,
       description: started
@@ -78,7 +78,7 @@ export default {
         message.ack();
       } catch {
         // Do not log network errors that may contain the secret webhook URL.
-        console.error("Weather deployment notification delivery failed; retrying.");
+        console.error("MyWeather deployment notification delivery failed; retrying.");
         message.retry({ delaySeconds: 60 });
       }
     }

@@ -178,7 +178,7 @@ export function SettingsView({
         </div>
         <div>
           <Panel
-            title="Connected to your Weather"
+            title="Connected to MyWeather"
             icon={<MonitorSmartphone size={18} />}
             className="settings-panel sync-settings"
           >
@@ -226,13 +226,13 @@ export function SettingsView({
               className="visually-hidden"
               type="file"
               accept="application/json,.json"
-              aria-label="Import Weather configuration"
+              aria-label="Import MyWeather configuration"
               onChange={(event) => {
                 const selected = event.target.files?.[0];
                 if (!selected) return;
                 if (selected.size > 48_000) {
                   setError(
-                    "Choose a Weather configuration file smaller than 48 KB.",
+                    "Choose a MyWeather configuration file smaller than 48 KB.",
                   );
                   return;
                 }
@@ -244,7 +244,7 @@ export function SettingsView({
                   })
                   .catch(() =>
                     setError(
-                      "This file is not a supported Weather configuration.",
+                      "This file is not a supported MyWeather configuration.",
                     ),
                   );
                 event.target.value = "";

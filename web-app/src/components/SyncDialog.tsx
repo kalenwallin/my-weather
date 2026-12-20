@@ -117,8 +117,8 @@ export function SyncDialog({
     <Modal
       title={
         received
-          ? "All your Weather, right here."
-          : "Bring your Weather with you"
+          ? "MyWeather, right here."
+          : "Bring MyWeather with you"
       }
       subtitle={
         received
@@ -189,7 +189,7 @@ export function SyncDialog({
             <li>
               <span>1</span>
               <div>
-                Open <strong>Weather</strong> on your phone.
+                Open <strong>MyWeather</strong> on your phone.
               </div>
             </li>
             <li>

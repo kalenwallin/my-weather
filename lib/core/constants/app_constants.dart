@@ -3,7 +3,7 @@ class AppConstants {
   AppConstants._();
 
   /// App display name (not translated).
-  static const String appName = 'Weather';
+  static const String appName = 'MyWeather';
 
   // --- Animation ---
 
@@ -166,7 +166,7 @@ class AppConstants {
   static const String nominatimReverseUrl =
       'https://nominatim.openstreetmap.org/reverse';
   static const String nominatimUserAgent =
-      'Weather (com.yoshi.weather.personal; https://github.com/kalenwallin/Weather)';
+      'MyWeather (com.yoshi.weather.personal; https://github.com/kalenwallin/my-weather)';
 
   // --- Map dark-mode color matrix ---
 

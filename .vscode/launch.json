@@ -2,13 +2,13 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Weather (gms)",
+      "name": "MyWeather (gms)",
       "request": "launch",
       "type": "dart",
       "args": ["--flavor", "gms"]
     },
     {
-      "name": "Weather (floss)",
+      "name": "MyWeather (floss)",
       "request": "launch",
       "type": "dart",
       "args": ["--flavor", "floss"]

@@ -10,11 +10,11 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Weather — A little clarity for your day" },
+      { title: "MyWeather — A little clarity for your day" },
       {
         name: "description",
         content:
-          "Your weather, your cities, your settings. A calm desktop companion to Weather.",
+          "Your weather, your cities, your settings. A calm desktop companion to MyWeather.",
       },
       { name: "theme-color", content: "#141218" },
     ],
@@ -28,7 +28,7 @@ export const Route = createRootRoute({
     <main className="fatal-error">
       <img src="/weather-icons/cloud.png" alt="" />
       <h1>A cloud passed over.</h1>
-      <p>Something went wrong loading Weather.</p>
+      <p>Something went wrong loading MyWeather.</p>
       <button className="button primary" onClick={reset}>
         Try again
       </button>
@@ -38,7 +38,7 @@ export const Route = createRootRoute({
     <main className="fatal-error">
       <h1>This forecast wandered off.</h1>
       <a className="button primary" href="/">
-        Back to Weather
+        Back to MyWeather
       </a>
     </main>
   ),

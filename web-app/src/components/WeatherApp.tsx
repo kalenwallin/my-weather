@@ -212,9 +212,9 @@ export function WeatherApp() {
         Skip to weather
       </a>
       <aside className="sidebar">
-        <a className="brand" href="/" aria-label="Weather home">
+        <a className="brand" href="/" aria-label="MyWeather home">
           <BrandIcon city={configuration.mainCity} now={now} />
-          <span>Weather</span>
+          <span>MyWeather</span>
         </a>
         <nav className="main-navigation" aria-label="Main navigation">
           <button
@@ -300,7 +300,7 @@ export function WeatherApp() {
             </span>
             <h1>
               {page === "weather"
-                ? (city?.city ?? "Welcome to Weather")
+                ? (city?.city ?? "Welcome to MyWeather")
                 : page === "cities"
                   ? "Your Cities"
                   : "Settings"}
@@ -360,7 +360,7 @@ export function WeatherApp() {
               <span className="eyebrow">
                 A FAMILIAR FORECAST. A LITTLE MORE ROOM.
               </span>
-              <h2>Your Weather starts here.</h2>
+              <h2>MyWeather starts here.</h2>
               <p>
                 All the little details that make up your day.
                 <br />
@@ -435,7 +435,7 @@ export function WeatherApp() {
           )}
         </main>
         <footer className="app-footer">
-          <span>Weather, wherever your day takes you.</span>
+          <span>MyWeather, wherever your day takes you.</span>
           <span>
             Forecasts & air quality by{" "}
             <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">

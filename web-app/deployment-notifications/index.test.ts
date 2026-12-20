@@ -11,11 +11,11 @@ const event = (status = "started") => ({
   source: { workerName: "weather-desktop" },
   payload: { buildUuid: "build-id", buildTriggerMetadata: { branch: "main", commitHash: "abcdef123456" } },
 });
-describe("Weather deployment notifications", () => {
+describe("MyWeather deployment notifications", () => {
   it("matches the existing build and deployment embeds", () => {
-    for (const [status, title] of [["started", "🔨 Weather build started"], ["succeeded", "✅ Weather deployment succeeded"], ["failed", "❌ Weather build or deployment failed"]]) {
+    for (const [status, title] of [["started", "🔨 MyWeather build started"], ["succeeded", "✅ MyWeather deployment succeeded"], ["failed", "❌ MyWeather build or deployment failed"]]) {
       const body = buildNotification(event(status), env)!;
-      expect(body.username).toBe("Weather Deployments");
+      expect(body.username).toBe("MyWeather Deployments");
       expect(body.avatar_url).toBe("https://weather.kalenwallin.com/icon.png");
       expect(body.allowed_mentions).toEqual({ parse: [] });
       expect(body.embeds[0].title).toBe(title);

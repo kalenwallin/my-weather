@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 void installFakePackageInfo({
   String version = '1.0.0',
   String buildNumber = '1',
-  String appName = 'Weather',
+  String appName = 'MyWeather',
   String packageName = 'com.yoshi.weather',
 }) {
   const channel = MethodChannel('dev.fluttercommunity.plus/package_info');

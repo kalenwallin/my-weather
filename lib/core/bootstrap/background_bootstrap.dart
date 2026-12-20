@@ -54,7 +54,7 @@ Future<void> initializeNotificationsPlugin() async {
     const initializationSettings = InitializationSettings(
       android: AndroidInitializationSettings('ic_notification'),
       iOS: DarwinInitializationSettings(),
-      linux: LinuxInitializationSettings(defaultActionName: 'Weather'),
+      linux: LinuxInitializationSettings(defaultActionName: 'MyWeather'),
     );
     await flutterLocalNotificationsPlugin.initialize(
       settings: initializationSettings,

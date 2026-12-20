@@ -1,6 +1,6 @@
-# Weather for desktop
+# MyWeather for desktop
 
-The desktop companion to the Flutter Weather app, built with TanStack Start, React, and the Cloudflare Vite plugin. Production: https://weather.kalenwallin.com.
+The desktop companion to the Flutter MyWeather app, built with TanStack Start, React, and the Cloudflare Vite plugin. Production: https://weather.kalenwallin.com.
 
 ## Run and deploy
 
@@ -37,4 +37,4 @@ Forecast and air-quality requests are made to Open-Meteo through the Worker, wit
 
 The interface reuses the mobile app's Classic weather icons and Ubuntu typography, with current conditions, a selectable hourly strip, six preview variables, expandable remaining variables, sunrise/sunset, air quality, and a twelve-day forecast. Cities can be added, viewed, removed, or made the main city; browser settings persist independently of the phone.
 
-Weather icons and the mobile app derive from this repository's Rain/Weather code and retain the root MIT license. Forecast/air-quality attribution links to [Open-Meteo](https://open-meteo.com/). Framework integration follows the official [Cloudflare TanStack Start guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/tanstack-start/).
+Weather icons and the mobile app derive from this repository's Rain/MyWeather code and retain the root MIT license. Forecast/air-quality attribution links to [Open-Meteo](https://open-meteo.com/). Framework integration follows the official [Cloudflare TanStack Start guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/tanstack-start/).

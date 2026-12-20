@@ -1,6 +1,6 @@
-# Contributing to Weather
+# Contributing to MyWeather
 
-Thank you for helping improve Weather! We welcome bug fixes, tests, docs, and features.
+Thank you for helping improve MyWeather! We welcome bug fixes, tests, docs, and features.
 
 ## Code of Conduct
 
@@ -11,7 +11,7 @@ Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md). Report i
 **Requirements:** Flutter 3.44+, Dart 3.12+ (`pubspec.yaml`)
 
 ```bash
-git clone https://github.com/kalenwallin/Weather.git && cd Weather
+git clone https://github.com/kalenwallin/my-weather.git && cd my-weather
 flutter pub get
 dart run slang
 dart run build_runner build --delete-conflicting-outputs

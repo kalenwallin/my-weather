@@ -5,7 +5,7 @@
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>
-		<string>Weather</string>
+		<string>MyWeather</string>
 		<key>CFBundleExecutable</key>
 		<string>$(EXECUTABLE_NAME)</string>
 		<key>CFBundleIdentifier</key>
@@ -25,11 +25,11 @@
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
 		<key>NSLocationWhenInUseUsageDescription</key>
-		<string>The Weather App requires access to the device's location.</string>
+		<string>MyWeather requires access to the device's location.</string>
 		<key>NSLocationTemporaryUsageDescriptionDictionary</key>
 		<dict>
 			<key>TemporaryPreciseAccuracy</key>
-			<string>The Weather App requires temporary access to the device's precise location.</string>
+			<string>MyWeather requires temporary access to the device's precise location.</string>
 		</dict>
 		<key>UILaunchStoryboardName</key>
 		<string>LaunchScreen</string>

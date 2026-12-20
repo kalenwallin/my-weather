@@ -1,6 +1,6 @@
 # Deployment notifications
 
-Cloudflare Workers Builds sends production build events for the Weather web app
+Cloudflare Workers Builds sends production build events for the MyWeather web app
 (`weather-desktop`) to `#deployments` in kalen's server: `build.started`,
 `build.succeeded`, and `build.failed`. Only the `main` branch is delivered. Each
 message includes the branch, commit, and a link to the Cloudflare build logs, with
@@ -9,7 +9,7 @@ mentions disabled.
 It mirrors Cost Splitter and Tier List Maker but runs on its own Worker and queue:
 
 - Worker: `weather-deployment-notifications` (source and tests in this folder)
-- Discord webhook: `Weather Deployments` in `#deployments`
+- Discord webhook: `MyWeather Deployments` in `#deployments`
 - Queue: `weather-deployments`
 - Failed-delivery queue: `weather-deployments-failed`
 - Subscription: `weather-deployment-results` (ID `8b3ec3f113d048d1a32838c3b957e2d9`)
@@ -22,7 +22,7 @@ Never commit it.
 
 Events are only emitted when `weather-desktop` is built by Workers Builds. In the
 Cloudflare dashboard, `weather-desktop` → **Settings** → **Builds** is connected to
-`kalenwallin/Weather` with:
+`kalenwallin/my-weather` with:
 
 - Production branch: `main`
 - Root directory: `web-app`
