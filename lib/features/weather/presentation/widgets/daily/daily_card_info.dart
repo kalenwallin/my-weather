@@ -89,7 +89,7 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
     ),
   );
 
-  /// One day: now header, hourly strip, hourly variables, sun times, AQI, daily variables.
+  /// One day: now header, daily variables, hourly strip, hourly variables, sun times, AQI.
   Widget _buildPageContent(SavedPlace weatherData, int dayIndex) {
     final weatherCodeDaily = weatherData.weathercodeDaily?[dayIndex];
     final sunrise = weatherData.sunrise?[dayIndex];
@@ -116,6 +116,12 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
             sunrise,
             sunset,
           ),
+          DescContainer.fromDailySlot(
+            card: weatherData,
+            dayIndex: dayIndex,
+            initiallyExpanded: false,
+            title: 'dailyVariables'.tr,
+          ),
           _buildHourlyList(weatherData, startIndex, sunrise, sunset),
           WeatherHourlySections(
             weatherCard: weatherData,
@@ -123,13 +129,6 @@ class _DailyCardInfoState extends ConsumerState<DailyCardInfo> {
             aqiStandard: aqiStandard,
             sunrise: sunrise,
             sunset: sunset,
-            hourlyVariablesExpanded: true,
-          ),
-          DescContainer.fromDailySlot(
-            card: weatherData,
-            dayIndex: dayIndex,
-            initiallyExpanded: true,
-            title: 'dailyVariables'.tr,
           ),
         ],
       ),

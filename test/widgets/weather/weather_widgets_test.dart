@@ -8,6 +8,7 @@ import 'package:weather/domain/entities/entities.dart';
 import 'package:weather/features/weather/presentation/widgets/desc/desc.dart';
 import 'package:weather/features/weather/presentation/widgets/desc/desc_container.dart';
 import 'package:weather/features/weather/presentation/widgets/hourly.dart';
+import 'package:weather/features/weather/presentation/widgets/hourly_strip.dart';
 import 'package:weather/features/weather/presentation/widgets/now.dart';
 import 'package:weather/features/weather/presentation/widgets/sunset_sunrise.dart';
 import 'package:weather/features/weather/presentation/widgets/daily/daily_card.dart';
@@ -162,7 +163,7 @@ void main() {
     expect(find.text('Hourly variables'), findsOneWidget);
   });
 
-  testWidgets('hourly variables keep two preview rows when toggled', (
+  testWidgets('hourly variables keep one preview row when toggled', (
     tester,
   ) async {
     await pumpWeatherWidget(
@@ -178,22 +179,13 @@ void main() {
       bootstrap: ctx.bootstrap,
     );
 
-    const previewKeys = [
-      'wind',
-      'windgusts',
-      'precipitationProbability',
-      'humidity',
-      'uvIndex',
-      'cloudcover',
-    ];
-    expect(find.byType(DescWeather), findsNWidgets(6));
+    const previewKeys = ['wind', 'windgusts', 'precipitationProbability'];
+    expect(find.byType(DescWeather), findsNWidgets(3));
     final positions = [
       for (final key in previewKeys)
         tester.getTopLeft(find.byKey(ValueKey(key))),
     ];
-    expect(positions.take(3).map((p) => p.dy).toSet(), hasLength(1));
-    expect(positions.skip(3).map((p) => p.dy).toSet(), hasLength(1));
-    expect(positions[3].dy, greaterThan(positions[0].dy));
+    expect(positions.map((p) => p.dy).toSet(), hasLength(1));
     expect(positions[0].dx, lessThan(positions[1].dx));
     expect(positions[1].dx, lessThan(positions[2].dx));
     expect(find.byKey(const ValueKey('pressure')), findsNothing);
@@ -209,9 +201,39 @@ void main() {
 
     await tester.tap(find.text('Hourly variables'));
     await tester.pumpAndSettle();
-    expect(find.byType(DescWeather), findsNWidgets(6));
+    expect(find.byType(DescWeather), findsNWidgets(3));
     expect(find.byKey(const ValueKey('pressure')), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('daily variables show one preview row until expanded', (
+    tester,
+  ) async {
+    await pumpWeatherWidget(
+      tester,
+      SingleChildScrollView(
+        child: DescContainer.fromDailySlot(
+          card: card,
+          dayIndex: 0,
+          initiallyExpanded: false,
+          title: 'Daily variables',
+        ),
+      ),
+      bootstrap: ctx.bootstrap,
+    );
+
+    final positions = [
+      for (final key in ['wind', 'windgusts', 'precipitationProbability'])
+        tester.getTopLeft(find.byKey(ValueKey(key))),
+    ];
+    expect(find.byType(DescWeather), findsNWidgets(3));
+    expect(positions.map((p) => p.dy).toSet(), hasLength(1));
+    expect(positions[0].dx, lessThan(positions[1].dx));
+    expect(positions[1].dx, lessThan(positions[2].dx));
+
+    await tester.tap(find.text('Daily variables'));
+    await tester.pumpAndSettle();
+    expect(find.byType(DescWeather), findsNWidgets(9));
   });
 
   testWidgets('hourly variables appear above sun times and air quality', (
@@ -287,6 +309,10 @@ void main() {
     );
 
     expect(find.byType(Now), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.byType(DescContainer).first).dy,
+      lessThan(tester.getTopLeft(find.byType(HourlyStripCard)).dy),
+    );
 
     await tester.scrollUntilVisible(
       find.byType(DailyContainer),

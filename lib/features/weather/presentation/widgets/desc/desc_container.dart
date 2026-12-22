@@ -70,13 +70,11 @@ class DescContainer extends ConsumerWidget {
   final String title;
   final List<String> previewMetricKeys;
 
-  static const _hourlyPreviewMetricKeys = [
+  /// Single row that stays visible while the section is collapsed.
+  static const _previewMetricKeys = [
     'wind',
     'windgusts',
     'precipitationProbability',
-    'humidity',
-    'uvIndex',
-    'cloudcover',
   ];
 
   /// Hourly variable grid for one slot in [card].time.
@@ -103,7 +101,7 @@ class DescContainer extends ConsumerWidget {
     dewpoint2M: card.dewpoint2M?[hourIndex],
     precipitationProbability: card.precipitationProbability?[hourIndex],
     shortwaveRadiation: card.shortwaveRadiation?[hourIndex],
-    previewMetricKeys: _hourlyPreviewMetricKeys,
+    previewMetricKeys: _previewMetricKeys,
     initiallyExpanded: initiallyExpanded,
     title: title,
   );
@@ -126,6 +124,7 @@ class DescContainer extends ConsumerWidget {
     precipitationProbabilityMax: card.precipitationProbabilityMax?[dayIndex],
     rainSum: card.rainSum?[dayIndex],
     precipitationSum: card.precipitationSum?[dayIndex],
+    previewMetricKeys: _previewMetricKeys,
     initiallyExpanded: initiallyExpanded,
     title: title,
   );

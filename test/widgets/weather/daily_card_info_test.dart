@@ -9,6 +9,9 @@ import 'package:go_router/go_router.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:weather/core/utils/navigation_helper.dart';
 import 'package:weather/features/weather/presentation/widgets/daily/daily_card_info.dart';
+import 'package:weather/features/weather/presentation/widgets/desc/desc.dart';
+import 'package:weather/features/weather/presentation/widgets/desc/desc_container.dart';
+import 'package:weather/features/weather/presentation/widgets/hourly_strip.dart';
 
 void main() {
   late TestBootstrapContext ctx;
@@ -27,6 +30,15 @@ void main() {
 
     expect(find.byType(DailyCardInfo), findsOneWidget);
     expect(find.byType(Scaffold), findsOneWidget);
+    final dailyVariables = find.byType(DescContainer).first;
+    expect(
+      tester.getTopLeft(dailyVariables).dy,
+      lessThan(tester.getTopLeft(find.byType(HourlyStripCard)).dy),
+    );
+    expect(
+      find.descendant(of: dailyVariables, matching: find.byType(DescWeather)),
+      findsNWidgets(3),
+    );
   });
 
   testWidgets('back button closes daily detail without error', (tester) async {

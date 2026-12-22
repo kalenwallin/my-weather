@@ -14,7 +14,6 @@ class WeatherHourlySections extends StatelessWidget {
     required this.aqiStandard,
     required this.sunrise,
     required this.sunset,
-    this.hourlyVariablesExpanded = false,
   });
 
   final SavedPlace weatherCard;
@@ -22,17 +21,15 @@ class WeatherHourlySections extends StatelessWidget {
   final String aqiStandard;
   final String sunrise;
   final String sunset;
-  final bool hourlyVariablesExpanded;
 
   @override
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
       DescContainer.fromHourlySlot(
-        key: ValueKey('hourly-vars-$hourIndex'),
         card: weatherCard,
         hourIndex: hourIndex,
-        initiallyExpanded: hourlyVariablesExpanded,
+        initiallyExpanded: false,
         title: 'hourlyVariables'.tr,
       ),
       SunsetSunrise(timeSunrise: sunrise, timeSunset: sunset),

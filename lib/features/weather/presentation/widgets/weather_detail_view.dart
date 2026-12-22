@@ -1,10 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:weather/features/weather/presentation/widgets/daily/daily_container.dart';
+import 'package:weather/features/weather/presentation/widgets/desc/desc_container.dart';
 import 'package:weather/features/weather/presentation/widgets/weather_hourly_sections.dart';
 import 'package:weather/features/weather/presentation/widgets/hourly.dart';
 import 'package:weather/features/weather/presentation/widgets/hourly_strip.dart';
 import 'package:weather/features/weather/presentation/widgets/now.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
+import 'package:weather/i18n/tr.dart';
 import 'package:weather/domain/entities/entities.dart';
 
 /// Scrollable weather detail layout shared by the main and city detail screens.
@@ -47,6 +49,12 @@ class WeatherDetailView extends StatelessWidget {
           tempMax: tempMax,
           tempMin: tempMin,
           updatedAt: weatherCard.timestamp,
+        ),
+        DescContainer.fromDailySlot(
+          card: weatherCard,
+          dayIndex: dayIndex,
+          initiallyExpanded: false,
+          title: 'dailyVariables'.tr,
         ),
         HourlyStripCard(
           child: ScrollablePositionedList.separated(
