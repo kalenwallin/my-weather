@@ -11,8 +11,10 @@
         android:label="MyWeather"
         android:name=".WeatherApplication"
         android:icon="@mipmap/ic_launcher"
-        android:allowBackup="false"
-        android:fullBackupContent="false">
+        android:allowBackup="true"
+        android:backupAgent="com.yoshi.weather.DailyBackup"
+        android:dataExtractionRules="@xml/backup_rules"
+        android:fullBackupContent="@xml/backup_rules_legacy">
         <activity
             android:name=".MainActivity"
             android:exported="true"

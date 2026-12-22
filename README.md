@@ -31,6 +31,12 @@ flutter build apk --debug --flavor gms --target-platform android-arm64
 
 The APK is written to `build/app/outputs/flutter-apk/app-gms-debug.apk`.
 
+## Google backup
+
+Android backs up settings, saved cities and cached forecasts to the phone's Google
+account about once a day. This needs backup turned on in Android settings.
+To back up now, run `adb shell bmgr backupnow com.yoshi.weather.personal`. Android restores the backup when the app is installed again with the same signing key.
+
 ## Desktop web app
 
 The TanStack Start desktop companion lives in [`web-app/`](web-app/README.md) and runs on Cloudflare Workers at [weather.kalenwallin.com](https://weather.kalenwallin.com). Use **Sync from phone** on the website, then **Settings → Sync to desktop** in the Android app to copy your main city, saved cities, and settings into browser-local storage.

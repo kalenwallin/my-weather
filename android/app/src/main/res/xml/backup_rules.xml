@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DailyBackup sends the daily Google backup. These rules cover copying to a new phone.
+     Android 12 and newer. Settings, saved cities and cached forecasts share one database.
+     Everything else in app storage is rebuilt and can exceed Android's 25 MB limit. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="default.isar" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="default.isar" />
+    </device-transfer>
+</data-extraction-rules>
