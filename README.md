@@ -1,8 +1,12 @@
+![MyWeather cover art](.github/readme/cover.png)
+
 # MyWeather
 
 Personal fork of [darkmoonight/Rain](https://github.com/darkmoonight/Rain).
 Changes are maintained here without submitting them upstream. The original MIT
 license and copyright notice are preserved in [LICENSE](LICENSE).
+
+![MyWeather screenshots](.github/readme/screenshots.png)
 
 City setup now recovers from stalled requests: network calls have a 15-second
 deadline, optional air quality has a 5-second deadline, and GPS acquisition has a
