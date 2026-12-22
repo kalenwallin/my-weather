@@ -35,7 +35,8 @@ class UnitConverter {
     return num.tryParse('$value');
   }
 
-  /// Converts Celsius to the user's preferred scale and rounding.
+  /// Converts Celsius to the user's preferred scale and rounding. Without
+  /// whole-degree rounding, it keeps one decimal, like the API and web app.
   static num? convertTemperature(dynamic celsius, AppSettings settings) {
     final value = parseValue(celsius);
     if (value == null) return null;
@@ -44,7 +45,9 @@ class UnitConverter {
         ? celsiusToFahrenheit(value)
         : value.toDouble();
 
-    return settings.roundDegree ? converted.round() : converted;
+    if (settings.roundDegree) return converted.round();
+    // Adding zero turns -0.0 into 0.0.
+    return double.parse(converted.toStringAsFixed(1)) + 0.0;
   }
 
   /// Formats wind speed from API kph into the user's preferred unit.

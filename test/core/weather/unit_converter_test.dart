@@ -63,6 +63,14 @@ void main() {
       );
     });
 
+    test('keeps one decimal when roundDegree is disabled', () {
+      final settings = _settings(degrees: 'fahrenheit');
+      // 6.6 * 9 / 5 + 32 is 43.879999999999995 in floating point.
+      expect('${UnitConverter.convertTemperature(6.6, settings)}', '43.9');
+      expect('${UnitConverter.convertTemperature(3.9, settings)}', '39.0');
+      expect('${UnitConverter.convertTemperature(-17.8, settings)}', '0.0');
+    });
+
     test('rounds when roundDegree is enabled', () {
       expect(
         UnitConverter.convertTemperature(20.6, _settings(roundDegree: true)),

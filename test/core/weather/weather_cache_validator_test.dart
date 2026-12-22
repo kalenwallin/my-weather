@@ -70,7 +70,7 @@ void main() {
       settings,
     );
 
-    expect(wrong, closeTo(179.96, 0.01));
+    expect(wrong, 180);
 
     final correct = UnitConverter.convertTemperature(27.5, settings);
     expect(correct, closeTo(81.5, 0.01));
